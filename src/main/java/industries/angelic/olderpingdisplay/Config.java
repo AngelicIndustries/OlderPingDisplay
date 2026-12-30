@@ -5,6 +5,8 @@ import java.util.Arrays;
 
 import net.minecraftforge.common.config.Configuration;
 
+import cpw.mods.fml.common.FMLCommonHandler;
+
 public class Config {
 
     private static class Defaults {
@@ -61,10 +63,16 @@ public class Config {
 
             textColor = Integer.decode(
                 config.get(Categories.general, "textColor", "0xA0A0A0", "Hex color of ping text (e.g. 0xFF0000)")
+                    .setLanguageKey("olderpingdisplay.config.textColor")
                     .getString());
             barColor = Integer.decode(
                 config.get(Categories.general, "barColor", "0x00E676", "Hex color of ping bars")
+                    .setLanguageKey("olderpingdisplay.config.barColor")
                     .getString());
+
+            if (FMLCommonHandler.instance()
+                .getSide()
+                .isClient()) ClientProxy.registerColorPickers();
 
             xOffset = config.get(Categories.general, "xOffset", 0, "Horizontal offset for ping display")
                 .getInt();

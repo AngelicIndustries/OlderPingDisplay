@@ -1,1 +1,5 @@
 olderpingdisplay.configgui.title=Older Ping Display Config
+olderpingdisplay.config.textColor=Ping text color
+olderpingdisplay.config.textColor.tooltip=Text color when automatic ping text coloring is off.
+olderpingdisplay.config.barColor=Ping bar color
+olderpingdisplay.config.barColor.tooltip=Bar color when automatic ping bar coloring is off.
